@@ -1,0 +1,41 @@
+
+
+<!-- this .html file is for lexicalscopeandclosure.js-->
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+  
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>lexandclos</title>
+</head>
+
+<body>
+	 <button id="orange">press orange</button>
+	 <button id="blue">press blue</button>
+</body>
+
+<script>
+   // document.getElementById('orange').onclick = function (){
+   //   document.body.style.backgroundColor = `orange`
+   // }
+   // document.getElementById('blue').onclick = function (){
+   //   document.body.style.backgroundColor = `blue`
+   // }
+
+
+   function handler(color){
+     return function(){
+        document.body.style.backgroundColor = `${color}`
+     }
+   }
+  document.getElementById('orange').onclick = handler('orange')
+  document.getElementById('blue').onclick = handler('blue') // so handler's argument(color) is sent to handler() where when a function is returned it also holds the value of the color variable. So here closure actually helps providing lexical scope of a function, meaning the 'whole context' required for the returned funciton to be 'useful'. *******
+</script>
+
+</html>
+
+
